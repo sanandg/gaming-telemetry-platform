@@ -1,7 +1,7 @@
 # 🎮 Enterprise Gaming Data Platform (High-Velocity)
 
 ### 🚀 Senior DE Portfolio Project
-This repository demonstrates a production-scale architecture for **iGaming/Fintech** telemetry, focusing on **Fraud Detection** and **Revenue KPIs**.
+This repository demonstrates a production-scale architecture for gaming telemetry, focusing on **Fraud Detection** and **Revenue KPIs**.
 
 ### 🛠️ Tech Stack & Signals
 * **Real-time Streaming:** Redpanda (Kafka) for event ingestion.
