@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    container_name: redpanda
+    command: [ "redpanda", "start", "--overprovisioned", "--smp", "1", "--memory", "1G", "--kafka-addr", "plaintext://0.0.0.0:29092,outside://0.0.0.0:9092", "--advertise-kafka-addr", "plaintext://redpanda:29092,outside://localhost:9092" ]
+    ports:
+      - "9092:9092"
+
+  clickhouse:
+    image: clickhouse/clickhouse-server
+    container_name: clickhouse
+    ports:
+      - "8123:8123"
+
+  # Added Airflow for Orchestration (Senior requirement)
+  airflow:
+    image: apache/airflow:2.7.1
+    container_name: airflow
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+    ports:
+      - "8080:8080"
